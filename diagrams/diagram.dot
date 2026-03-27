@@ -1,0 +1,21 @@
+digraph DocShare {
+  rankdir=LR;
+  node [shape=box, style=rounded];
+
+  SenderUI [label="Sender UI\n(React /send)"];
+  Backend [label="Backend API\n(Express)"];
+  GridFS [label="MongoDB / GridFS\n(documents, links, chunks)"];
+  Stego [label="Steganography\n(canvas / jimp)"];
+  SMTP [label="SMTP Provider\n(Gmail)"];
+  Blockchain [label="Blockchain RPC\n(Alchemy / Sepolia)"];
+  MetaMask [label="MetaMask\n(user wallet)"];
+
+  SenderUI -> Backend [label="1. POST /api/documents"];
+  Backend -> GridFS [label="2. store file / metadata"];
+  Backend -> Stego [label="3. generate images"];
+  Stego -> Backend [label="images (data URLs)"];
+  Backend -> SMTP [label="4. send email (attachments)"];
+  Backend -> Blockchain [label="5. store docHash (optional)"];
+  SenderUI -> MetaMask [label="6. connect / sign"];
+  MetaMask -> Blockchain [label="user-signed tx"];
+}

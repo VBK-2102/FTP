@@ -1,0 +1,37 @@
++-----------------+            +----------------------+            +------------------+
+|   Sender UI     | --(1)API--> |      Backend API     | --(2)DB--> |   MongoDB/GridFS |
+| (React / /send) |            | (Express / /api/*)   |            |   (documents,    |
+|                 |            |                      |            |    links, chunks)|
++-----------------+            +-----------+----------+            +------------------+
+                                         |
+                                         |--(3) Steganography (generateSplitImages)
+                                         |
+                                         V
+                               +---------------------------+
+                               | Steganography Module      |
+                               | (canvas or jimp: encode)  |
+                               +---------------------------+
+                                         |
+                                         |-- images (data URLs)
+                                         |
+                                         V
++------------------+           +----------------------+            +------------------+
+|  SMTP Provider   |<--(4)email|      Backend API     |--(5)RPC--> | Blockchain RPC    |
+|  (Gmail/SMTP)    |          |  (send email + store)|            | (Alchemy / Infura)|
++------------------+           +----------------------+            +------------------+
+                                         ^
+                                         |
+                                         |--(6) Wallet signature (user via MetaMask)
+                                         |
+                                +----------------------+
+                                |   Browser Wallet     |
+                                |   (MetaMask)         |
+                                +----------------------+
+
+Data flow numbers:
+1. Frontend uploads/selects document → Backend API
+2. Backend stores file in GridFS and records metadata
+3. Backend generates two steganographic images embedding token halves
+4. Backend sends email with images (SMTP) OR returns images in API response
+5. Backend optionally records docHash on blockchain via provider (RPC) using server wallet or via client-signed tx
+6. User's MetaMask (frontend) optionally signs/store document on-chain (if client-side action)

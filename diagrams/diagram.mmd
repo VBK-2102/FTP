@@ -1,0 +1,15 @@
+flowchart LR
+A["Sender UI<br>(React send)"] -->|1 POST /api/documents| B["Backend API<br>(Express)"]
+B -->|2 store file| C["MongoDB / GridFS"]
+B -->|3 generate images| D["Steganography<br>(canvas / jimp)"]
+D -->|images| B
+B -->|4 send email| E["SMTP Provider<br>(Gmail / SMTP)"]
+B -->|5 store hash| F["Blockchain RPC<br>(Alchemy / Sepolia)"]
+A -->|6 connect wallet| G["MetaMask<br>(user wallet)"]
+G -->|user signs tx| F
+style B fill:#f9f,stroke:#333,stroke-width:1px
+style C fill:#efe,stroke:#333
+style D fill:#eef,stroke:#333
+style E fill:#ffd,stroke:#333
+style F fill:#fdd,stroke:#333
+style G fill:#ddd,stroke:#333
